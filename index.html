@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="uk"><head>
+<script>window.VB_DATA_URL = 'https://jobplace-vacancy-bot.vkukuian.workers.dev/data';</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Робота в Польщі з JOBPLACE</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root { --navy:#03254C; --blue:#1b5ba8; --tint:#E8F0FA; --bg:#F2F3F3; --ink:#0f1f33; --muted:#5b6b7e; --line:#e3e7ec; --tg:#229ED9; }
+* { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+html, body { background:var(--bg); color:var(--ink); font-family:Inter,-apple-system,'Segoe UI',Roboto,Arial,sans-serif; }
+body { padding-bottom:28px; }
+.hero { position:relative; background:radial-gradient(900px 380px at 90% -10%, #1b5ba8 0%, transparent 60%), linear-gradient(160deg,#03254C 0%,#041d3a 100%); color:#fff; padding:18px 16px 70px; overflow:hidden; }
+.hero::before { content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px); background-size:44px 44px; mask-image:linear-gradient(180deg,#000 0%,transparent 90%); -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 90%); }
+.hero > * { position:relative; }
+.logo { height:34px; width:auto; display:block; }
+.eyebrow { display:inline-block; margin-top:16px; line-height:1.5; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); padding:5px 12px; border-radius:16px; font-size:12px; color:#d7e6fa; }
+.eyebrow b { color:#fff; }
+.hero h1 { font:800 27px/1.1 Montserrat,Inter,sans-serif; margin:14px 0 10px; letter-spacing:-.4px; color:#fff; }
+.lead { font-size:15px; color:#cfe0f5; line-height:1.45; }
+.trust { display:flex; flex-wrap:wrap; gap:7px; margin-top:14px; }
+.trust span { font-size:12.5px; color:#e5efff; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); padding:6px 11px; border-radius:999px; }
+.fine { margin-top:12px; font-size:12px; color:#a9c3e6; line-height:1.4; }
+.sbox { position:relative; z-index:5; margin:-44px 12px 0; background:#fff; border-radius:20px; padding:14px; box-shadow:0 18px 50px rgba(3,37,76,.18); }
+.seg { display:flex; gap:4px; background:var(--bg); padding:3px; border-radius:12px; margin-bottom:12px; }
+.seg button { flex:1; border:0; background:transparent; color:var(--navy); font:700 14px Inter,Arial,sans-serif; padding:10px 0; border-radius:10px; cursor:pointer; }
+.seg button.on { background:var(--navy); color:#fff; }
+.fields { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.field { position:relative; }
+.field label { position:absolute; left:12px; top:7px; font-size:10px; color:var(--muted); font-weight:600; letter-spacing:.3px; text-transform:uppercase; pointer-events:none; }
+.field input, .field select { width:100%; height:54px; border:1px solid var(--line); border-radius:12px; padding:20px 12px 5px; font:500 15px Inter,-apple-system,'Segoe UI',Arial,sans-serif; color:var(--ink); background:#fff; outline:none; -webkit-appearance:none; appearance:none; }
+.field input:focus, .field select:focus { border-color:var(--navy); box-shadow:0 0 0 3px rgba(3,37,76,.12); }
+.field select { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235b6b7e' stroke-width='2' fill='none'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.chip { border:1.5px solid var(--navy); background:#fff; color:var(--navy); border-radius:999px; padding:8px 14px; font:600 13px Inter,Arial,sans-serif; cursor:pointer; white-space:nowrap; }
+.chip.on { background:var(--navy); color:#fff; }
+.h2 { font:800 22px/1.15 Montserrat,Inter,sans-serif; color:var(--navy); letter-spacing:-.3px; padding:22px 16px 4px; }
+.h2 small { font:500 13px Montserrat,Inter,sans-serif; color:var(--muted); margin-left:8px; letter-spacing:0; }
+.count { padding:2px 16px 8px; color:var(--muted); font-size:13px; }
+.foot { margin:22px 16px 0; padding:16px; background:#fff; border:1px solid var(--line); border-radius:18px; font-size:13px; color:var(--muted); line-height:1.5; }
+.foot b { color:var(--navy); }
+.foot a { color:var(--navy); font-weight:600; text-decoration:none; }
+.list { padding:6px 12px; display:flex; flex-direction:column; gap:12px; }
+.card { background:#fff; border-radius:18px; border:1px solid var(--line); padding:18px; display:flex; flex-direction:column; gap:11px; }
+.tag { display:inline-block; font-size:12px; font-weight:600; color:var(--navy); background:#e8eef6; padding:4px 11px; border-radius:999px; }
+.dist { display:inline-block; margin-left:6px; font-size:12px; font-weight:600; color:#0b6b3a; background:#e3f4ea; padding:4px 10px; border-radius:999px; }
+.card h3 { font:800 17px/1.3 Montserrat,Inter,Arial,sans-serif; color:var(--ink); }
+.city { color:#35475c; font-size:14px; }
+.pay { color:var(--navy); line-height:1; }
+.pay b { font:800 28px Montserrat,Inter,Arial,sans-serif; }
+.pay span { font:600 14px Montserrat,Inter,Arial,sans-serif; color:var(--muted); margin-left:4px; }
+.payfull { font-size:13px; color:var(--muted); margin-top:-4px; }
+.fact { font-size:14px; line-height:1.4; color:#35475c; }
+.fact i { font-style:normal; margin-right:6px; }
+.act { display:flex; gap:8px; margin-top:4px; }
+.btn { flex:1; text-align:center; text-decoration:none; border:0; cursor:pointer; border-radius:12px; padding:13px 10px; font:700 14px Inter,Arial,sans-serif; }
+.btn.p { background:var(--navy); color:#fff; }
+.btn.g { background:#eef2f7; color:var(--navy); }
+.more { margin:6px 12px 0; width:calc(100% - 24px); }
+.state { padding:50px 24px; text-align:center; color:var(--muted); font-size:15px; }
+#mapWrap { display:none; padding:10px 12px 0; }
+#map { height:52vh; min-height:340px; width:100%; background:#E8F0FA; border-radius:20px; border:1px solid var(--line); box-shadow:0 10px 30px rgba(3,37,76,.07); overflow:hidden; font-family:Inter,Arial,sans-serif; }
+#mapInfo { margin-top:12px; }
+.mi-empty { text-align:center; color:var(--muted); font-size:14px; padding:18px 10px; }
+.mi-h { font:800 18px/1.2 Montserrat,Inter,Arial,sans-serif; color:var(--navy); }
+.mi-c { color:var(--muted); font-size:13px; margin:4px 0 10px; }
+.mi-it { background:#fff; border:1px solid var(--line); border-radius:16px; padding:13px; margin-bottom:10px; }
+.mi-it b { display:block; font:700 14px/1.3 Montserrat,Inter,Arial,sans-serif; color:var(--navy); margin-bottom:4px; }
+.mi-it span { display:block; font-size:13px; color:var(--ink); font-weight:600; margin-bottom:10px; }
+.mi-it button { width:100%; border:0; border-radius:11px; padding:11px; background:var(--navy); color:#fff; font:700 13px Inter,Arial,sans-serif; cursor:pointer; }
+.leaflet-control-zoom a { color:var(--navy) !important; border-radius:10px !important; }
+.jp-vacancy-marker { width:40px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--navy); color:#fff; border:3px solid #fff; box-shadow:0 6px 16px rgba(3,37,76,.35); font:800 13px Inter,Arial,sans-serif; }
+.jp-vacancy-marker.on { background:#1b5ba8; transform:scale(1.12); }
+.jp-marker-icon { width:17px; height:17px; }
+.jp-vacancy-marker.jp-small { width:32px; height:32px; border-width:2px; }
+.jp-city-label { background:transparent !important; border:none !important; box-shadow:none !important; color:#4d5c6e; font:600 11px/1.2 Inter,sans-serif; white-space:nowrap; text-shadow:0 1px 2px #fff,0 -1px 2px #fff,1px 0 2px #fff,-1px 0 2px #fff; }
+.jp-me { width:16px; height:16px; border-radius:50%; background:var(--tg); border:3px solid #fff; box-shadow:0 0 0 6px rgba(34,158,217,.25); }
+.toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:#0f1f33; color:#fff; padding:11px 16px; border-radius:12px; font-size:14px; z-index:50; display:none; max-width:86%; text-align:center; }
+</style></head>
+<body>
+<div class="hero">
+  <img class="logo" alt="JobPlace" src="data:image/png;base64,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">
+  <span class="eyebrow">Агенція зайнятості · посередництво праці · <b>KRAZ № 36035</b></span>
+  <h1>Знайдіть свою роботу в Польщі разом з нами</h1>
+  <p class="lead">JOBPLACE: агенція посередництва праці в Польщі. Допомагаємо шукати роботу. Для кандидата безкоштовно.</p>
+  <div class="trust"><span>✓ Для кандидата безкоштовно</span><span>✓ Є вакансії з житлом</span><span>✓ Ставка вказана у кожній вакансії</span></div>
+  <p class="fine">Житло може бути платним: вартість утримується із зарплати. Умови вказані в кожній вакансії.</p>
+</div>
+<div class="sbox">
+  <div class="seg"><button id="tabList" class="on">Список</button><button id="tabMap">Карта</button></div>
+  <div class="fields">
+    <div class="field"><label for="q">Посада або слово</label><input id="q" type="search" placeholder="Склад, пакування…" autocomplete="off"></div>
+    <div class="field"><label for="city">Місто</label><select id="city"><option value="">Усі міста</option></select></div>
+  </div>
+  <div class="chips"><button class="chip" id="fNear">📍 Поруч зі мною</button></div>
+</div>
+<h2 class="h2" id="h2">Вакансії <small>від партнерів</small></h2>
+<div class="count" id="count"></div>
+<div id="listWrap"><div class="list" id="list"><div class="state">Завантаження вакансій…</div></div><button class="btn g more" id="more" style="display:none">Показати ще</button></div>
+<div id="mapWrap"><div id="map"></div><div id="mapInfo"><div class="mi-empty">Оберіть позначку на карті, щоб побачити вакансії.</div></div></div>
+<div class="foot"><b>JOBPLACE</b>: агенція зайнятості, посередництво праці в Польщі, <b>KRAZ № 36035</b>. Ми не є роботодавцем. Для кандидата послуги безкоштовні. Заявку можна залишити лише в Telegram: після натискання «Відгукнутися» бот задасть кілька питань.</div>
+<div class="toast" id="toast"></div>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function() {
+  var tg = window.Telegram && window.Telegram.WebApp;
+  try { if (tg) { tg.ready(); tg.expand(); if (tg.setHeaderColor) tg.setHeaderColor('#03254C'); } } catch (e) {}
+  var CATS = { production: 'Виробництво', warehouse: 'Склади', logistics: 'Логістика', hotel: 'Готелі', training: 'Навчання' };
+  var RADIUS = 60, NO_HOUSING = 10, PAGE = 30;
+  var data = { list: [], bot: '', site: 'https://www.jobplace.net', enabled: true };
+  var st = { q: '', city: '', house: false, near: null, tab: 'list', limit: PAGE, map: null, layer: null, me: null, meCircle: null };
+  function $(id) { return document.getElementById(id); }
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function norm(v) { return String(v == null ? '' : v).toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function toast(t) { var e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(function() { e.style.display = 'none'; }, 3200); }
+
+  function pay(s) {
+    s = String(s || '').trim();
+    var m = s.match(/^(\d+(?:[.,]\d+)?)\s*(?:zł|zl|pln)?\s*(.*)$/i);
+    if (!m) return { big: s, small: '', full: '' };
+    return { big: m[1] + ' zł', small: m[2], full: s };
+  }
+  function km(a, b, c, d) {
+    var r = Math.PI / 180, dl = (c - a) * r, dn = (d - b) * r;
+    var x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a * r) * Math.cos(c * r) * Math.sin(dn / 2) * Math.sin(dn / 2);
+    return 6371 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+  }
+
+  function filtered() {
+    var q = norm(st.q.trim());
+    var out = data.list.filter(function(v) {
+      if (st.city && v.c !== st.city) return false;
+      if (st.house && !v.hz) return false;
+      if (q && norm(v.t + ' ' + v.c).indexOf(q) === -1) return false;
+      return true;
+    });
+    if (st.near) {
+      out = out.map(function(v) {
+        var d = v.la != null ? km(st.near.la, st.near.lo, v.la, v.lo) : null;
+        return { v: v, d: d };
+      }).filter(function(x) { return x.d != null && (x.d <= NO_HOUSING || (x.d <= RADIUS && x.v.hz)); })
+        .sort(function(a, b) { return a.d - b.d; })
+        .map(function(x) { var c = {}; for (var k in x.v) c[k] = x.v[k]; c.d = x.d; return c; });
+    }
+    return out;
+  }
+
+  function cardHtml(v) {
+    var p = pay(v.s), cat = CATS[v.k] || 'Вакансія';
+    var site = data.site + '/vakansiya?slug=' + encodeURIComponent(v.sl || '');
+    return '<article class="card"><div><span class="tag">' + esc(cat) + '</span>' + (v.d != null ? '<span class="dist">' + Math.round(v.d) + ' км</span>' : '') + '</div>' +
+      '<h3>' + esc(v.t) + '</h3>' +
+      (p.big ? '<div class="pay"><b>' + esc(p.big) + '</b><span>' + esc(p.small) + '</span></div>' : '') +
+      '<div class="city">📍 ' + esc(v.c) + '</div>' +
+      (v.sc ? '<div class="fact">🕒 ' + esc(v.sc) + '</div>' : '') +
+      (v.hx ? '<div class="fact">🏠 ' + esc(v.hx) + '</div>' : '') +
+      '<div class="act"><button class="btn p" data-apply="' + esc(v.id) + '">Відгукнутися</button>' + (v.sl ? '<a class="btn g" href="' + esc(site) + '" target="_blank" rel="noopener" data-site="1">Детальніше →</a>' : '') + '</div></article>';
+  }
+
+  function renderList() {
+    var list = filtered();
+    $('count').textContent = st.near ? 'Поруч з Вами: ' + list.length + ' (до ' + NO_HOUSING + ' км, до ' + RADIUS + ' км з житлом)' : 'Вакансій: ' + list.length;
+    if (!list.length) {
+      $('list').innerHTML = '<div class="state">' + (st.near ? 'Поруч вакансій не знайдено. Спробуйте вибрати місто зі списку.' : 'За цими умовами вакансій немає.') + '</div>';
+      $('more').style.display = 'none';
+      return;
+    }
+    $('list').innerHTML = list.slice(0, st.limit).map(cardHtml).join('');
+    $('more').style.display = list.length > st.limit ? 'block' : 'none';
+  }
+
+  function fillCities() {
+    var counts = {};
+    data.list.forEach(function(v) { counts[v.c] = (counts[v.c] || 0) + 1; });
+    var names = Object.keys(counts).sort(function(a, b) { return counts[b] - counts[a] || a.localeCompare(b); });
+    $('city').innerHTML = '<option value="">Усі міста</option>' + names.map(function(n) { return '<option value="' + esc(n) + '">' + esc(n) + ' (' + counts[n] + ')</option>'; }).join('');
+  }
+
+  function apply(id) {
+    if (!data.bot) { toast('Бот тимчасово недоступний'); return; }
+    var link = 'https://t.me/' + data.bot + '?start=a_' + encodeURIComponent(id);
+    if (tg && tg.openTelegramLink) { tg.openTelegramLink(link); setTimeout(function() { try { tg.close(); } catch (e) {} }, 400); }
+    else window.open(link, '_blank');
+  }
+
+  /* ---- карта (та сама, що на сайті: контур Польщі, сині позначки з числом) ---- */
+  var GEO_WORLD = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson';
+  var GEO_VOIV = 'https://raw.githubusercontent.com/waszkiewiczja/GeoJSON-Polska-Wojewodztwa-Powiaty-Gminy/main/wojewodztwa.json';
+  var BAG = '<svg class="jp-marker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><path d="M3 12h18"></path><path d="M10 12v2h4v-2"></path></svg>';
+  function markerIcon(n, on, small) { var z = small ? 32 : 40; return L.divIcon({ className: '', html: '<div class="jp-vacancy-marker' + (small ? ' jp-small' : '') + (on ? ' on' : '') + '">' + (n > 1 ? n : BAG) + '</div>', iconSize: [z, z], iconAnchor: [z / 2, z / 2] }); }
+  function loadGeo(url, draw) { fetch(url).then(function(r) { return r.json(); }).then(draw).catch(function() {}); }
+  function showGroup(g) {
+    var h = '<div class="mi-h">' + esc(g.name) + '</div><div class="mi-c">Вакансій: ' + g.items.length + '</div>';
+    g.items.slice(0, 20).forEach(function(v) {
+      h += '<div class="mi-it"><b>' + esc(v.t) + '</b><span>' + esc(v.s || '') + '</span><button data-apply="' + esc(v.id) + '">Відгукнутися</button></div>';
+    });
+    if (g.items.length > 20) h += '<div class="mi-c">і ще ' + (g.items.length - 20) + ': дивіться у вкладці «Список».</div>';
+    $('mapInfo').innerHTML = h;
+    $('mapInfo').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  function drawMap() {
+    if (!window.L) { toast('Карта не завантажилась. Перевірте інтернет.'); return; }
+    if (!st.map) {
+      st.map = L.map('map', { center: [52.05, 19.15], zoom: 6.55, minZoom: 6, maxZoom: 13, zoomSnap: 0.25, zoomControl: true, attributionControl: false, maxBounds: [[49.0, 14.0], [55.1, 24.2]], maxBoundsViscosity: 1 });
+      st.layer = L.layerGroup().addTo(st.map);
+      var bg = L.layerGroup().addTo(st.map);
+      st.map.createPane('geo'); st.map.getPane('geo').style.zIndex = 250;
+      loadGeo(GEO_WORLD, function(d) {
+        L.geoJSON(d, { pane: 'geo', interactive: false, style: function(f) {
+          var p = f.properties || {}, c = String(p.ADMIN || p.NAME || '').toLowerCase();
+          return c === 'poland' ? { fillColor: '#FFFFFF', fillOpacity: 1, color: '#03254C', weight: 2 } : { fillColor: '#dbe6f4', fillOpacity: 1, color: '#c8d6e8', weight: 1 };
+        } }).addTo(bg);
+      });
+      loadGeo(GEO_VOIV, function(d) {
+        L.geoJSON(d, { pane: 'geo', interactive: false, style: { color: '#03254C', weight: 1, opacity: .3, fillOpacity: 0 } }).addTo(bg);
+      });
+    }
+    st.layer.clearLayers();
+    var groups = {}, list = filtered();
+    list.forEach(function(v) {
+      if (v.la == null) return;
+      var key = norm(v.c);
+      var g = groups[key] = groups[key] || { la: v.la, lo: v.lo, name: v.c, items: [] };
+      g.items.push(v);
+    });
+    if (st.expand) { st.expand.clearLayers(); } else { st.expand = L.layerGroup().addTo(st.map); }
+    if (st.labels) { st.labels.clearLayers(); } else { st.labels = L.layerGroup().addTo(st.map); }
+    var pts = [], active = null;
+    var order = Object.keys(groups).sort(function(x, y) { return groups[y].items.length - groups[x].items.length; });
+    order.forEach(function(k, idx) {
+      var g = groups[k];
+      if (idx < 14) L.marker([g.la, g.lo], { interactive: false, icon: L.divIcon({ className: 'jp-city-label', html: esc(g.name), iconSize: null, iconAnchor: [-22, 6] }) }).addTo(st.labels);
+      var m = L.marker([g.la, g.lo], { icon: markerIcon(g.items.length, false), zIndexOffset: 500 }).addTo(st.layer);
+      m._n = g.items.length;
+      m.on('click', function(e) {
+        L.DomEvent.stopPropagation(e);
+        if (active) active.setIcon(markerIcon(active._n, false));
+        active = m; m.setIcon(markerIcon(g.items.length, true));
+        st.expand.clearLayers();
+        if (g.items.length > 1) {
+          var n = g.items.length, rad = Math.max(48, Math.min(105, 36 + n * 7)), step = Math.PI * 2 / n;
+          g.items.forEach(function(v, i) {
+            var ang = i * step - Math.PI / 2;
+            var la = g.la + rad * Math.sin(ang) / 111320, lo = g.lo + rad * Math.cos(ang) / (111320 * Math.cos(g.la * Math.PI / 180));
+            L.polyline([[g.la, g.lo], [la, lo]], { color: '#03254C', weight: 1, opacity: .45, interactive: false }).addTo(st.expand);
+            L.marker([la, lo], { icon: markerIcon(1, false, true), zIndexOffset: 1000 + i }).addTo(st.expand).on('click', function(ev) { L.DomEvent.stopPropagation(ev); showGroup({ name: g.name, items: [v] }); });
+          });
+        }
+        showGroup(g);
+      });
+      pts.push([g.la, g.lo]);
+    });
+    st.map.off('click'); st.map.on('click', function() { st.expand.clearLayers(); if (active) { active.setIcon(markerIcon(active._n, false)); active = null; } $('mapInfo').innerHTML = '<div class="mi-empty">Оберіть позначку на карті, щоб побачити вакансії.</div>'; });
+    $('mapInfo').innerHTML = '<div class="mi-empty">' + (pts.length ? 'Оберіть позначку на карті, щоб побачити вакансії.' : 'За цими умовами на карті вакансій немає.') + '</div>';
+    if (st.meCircle) { st.map.removeLayer(st.meCircle); st.meCircle = null; }
+    if (st.me) { st.map.removeLayer(st.me); st.me = null; }
+    if (st.near) {
+      st.me = L.marker([st.near.la, st.near.lo], { icon: L.divIcon({ className: '', html: '<div class="jp-me"></div>', iconSize: [16, 16], iconAnchor: [8, 8] }), zIndexOffset: 900 }).addTo(st.map);
+      st.meCircle = L.circle([st.near.la, st.near.lo], { radius: RADIUS * 1000, color: '#03254C', weight: 1, fillOpacity: .05 }).addTo(st.map);
+      st.map.fitBounds(st.meCircle.getBounds(), { padding: [20, 20] });
+    } else if (pts.length > 1) st.map.fitBounds(pts, { padding: [40, 40], maxZoom: 9 });
+    else if (pts.length === 1) st.map.setView(pts[0], 9);
+    else st.map.setView([52.05, 19.15], 6);
+    setTimeout(function() { st.map.invalidateSize(); }, 80);
+  }
+
+  function setTab(t) {
+    st.tab = t;
+    $('tabList').className = t === 'list' ? 'on' : '';
+    $('tabMap').className = t === 'map' ? 'on' : '';
+    $('listWrap').style.display = t === 'list' ? 'block' : 'none';
+    $('mapWrap').style.display = t === 'map' ? 'block' : 'none';
+    if (t === 'map') drawMap(); else renderList();
+  }
+  function refresh() { st.limit = PAGE; if (st.tab === 'map') { renderList(); drawMap(); } else renderList(); }
+
+  function locate() {
+    if (st.near) { st.near = null; $('fNear').className = 'chip'; refresh(); return; }
+    if (!navigator.geolocation) { toast('Геолокація недоступна на цьому пристрої'); return; }
+    toast('Визначаю місцезнаходження…');
+    navigator.geolocation.getCurrentPosition(function(p) {
+      st.near = { la: p.coords.latitude, lo: p.coords.longitude };
+      st.city = ''; $('city').value = '';
+      $('fNear').className = 'chip on';
+      refresh();
+    }, function() { toast('Немає доступу до геолокації. Оберіть місто зі списку.'); }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
+  }
+
+  $('tabList').onclick = function() { setTab('list'); };
+  $('tabMap').onclick = function() { setTab('map'); };
+  $('q').oninput = function() { st.q = this.value; refresh(); };
+  $('city').onchange = function() { st.city = this.value; if (st.city && st.near) { st.near = null; $('fNear').className = 'chip'; } refresh(); };
+  $('fNear').onclick = locate;
+  $('more').onclick = function() { st.limit += PAGE; renderList(); };
+  document.addEventListener('click', function(e) {
+    var b = e.target.closest ? e.target.closest('[data-apply]') : null;
+    if (b && !e.target.closest('.pop')) { apply(b.getAttribute('data-apply')); return; }
+    var s = e.target.closest ? e.target.closest('[data-site]') : null;
+    if (s && tg && tg.openLink) { e.preventDefault(); tg.openLink(s.href); }
+  });
+
+  fetch(window.VB_DATA_URL || 'data', { cache: 'no-store' }).then(function(r) { return r.json(); }).then(function(d) {
+    data = d || data;
+    if (!data.list || !data.list.length) { $('list').innerHTML = '<div class="state">Зараз відкритих вакансій немає. Зазирніть пізніше.</div>'; $('count').textContent = ''; return; }
+    fillCities();
+    renderList();
+    if (/[?&]tab=map/.test(location.search)) setTab('map');
+  }).catch(function() { $('list').innerHTML = '<div class="state">Каталог тимчасово недоступний. Спробуйте за кілька хвилин або натисніть у чаті «Усі пропозиції».</div>'; });
+})();
+</script>
+</body></html>
